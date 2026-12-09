@@ -10,6 +10,8 @@ import EditPost from "./Pages/EditPost";
 import Details from "./Pages/Details";
 import Index from "./Pages/Index";
 import ErrorPage from "./Pages/ErrorPage";
+import { Provider } from "react-redux";
+import store from "./state";
 
 const router = createBrowserRouter([
   {
@@ -21,12 +23,14 @@ const router = createBrowserRouter([
       { path: "post", element: <Index /> },
       { path: "post/add", element: <AddPost /> },
       { path: "post/:id/edit", element: <EditPost /> },
-      { path: "post/:id", element: <Details /> ,
-        loader:({params})=>{
-          if(isNaN(params.id)){
+      {
+        path: "post/:id",
+        element: <Details />,
+        loader: ({ params }) => {
+          if (isNaN(params.id)) {
             throw new Response("Not Found", { status: 404 });
           }
-        }
+        },
       },
     ],
   },
@@ -34,7 +38,7 @@ const router = createBrowserRouter([
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
+  <Provider store={store}>
     <RouterProvider router={router} />
-  </React.StrictMode>,
+  </Provider>,
 );
