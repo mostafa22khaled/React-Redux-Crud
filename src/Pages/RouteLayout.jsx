@@ -8,7 +8,7 @@ const RouteLayout = () => {
     <Container>
       <Header />
       <Row>
-        <Col xs={{ span: 8, offset: 2 }}>
+        <Col xs={12} md={{ span: 8, offset: 2 }}>
           <Outlet />
         </Col>
       </Row>

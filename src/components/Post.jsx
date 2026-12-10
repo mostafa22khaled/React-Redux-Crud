@@ -1,21 +1,21 @@
-import React from "react";
+import {memo} from "react";
 import { Table } from "react-bootstrap";
 import PostListItem from "./PostListItem";
-const Post = ({ data}) => {
+const Post = ({ data, onDelete }) => {
   return (
     <Table striped bordered hover>
       <thead>
         <tr>
           <th>#</th>
           <th style={{ width: "70%" }}>Title</th>
-          <th style={{ width: "10%" }}></th>
+          <th style={{ width: "10%" }}>Actions</th>
         </tr>
       </thead>
       <tbody>
-        <PostListItem data={data}/>
+        <PostListItem data={data} onDelete={onDelete} />
       </tbody>
     </Table>
   );
 };
 
-export default Post;
+export default memo(Post);
