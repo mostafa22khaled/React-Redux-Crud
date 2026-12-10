@@ -37,3 +37,89 @@
   font-size: 16px;
   margin-left: auto;
 }
+
+.post-form-card {
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e6eaf0;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(27, 39, 61, 0.08);
+}
+
+.post-form-heading {
+  margin-bottom: 28px;
+}
+
+.post-form-eyebrow {
+  color: #0d6efd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.post-form-heading h2 {
+  margin: 8px 0 6px;
+  color: #1d2939;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.post-form-heading p {
+  margin: 0;
+  color: #667085;
+}
+
+.post-form-card .form-label {
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.post-form-card .form-control {
+  padding: 11px 13px;
+  border-color: #d0d5dd;
+  border-radius: 8px;
+}
+
+.post-form-card .form-control:focus {
+  border-color: #84adff;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+.post-form-body {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.post-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.post-form-note {
+  color: #667085;
+  font-size: 13px;
+}
+
+.post-form-submit {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .post-form-card {
+    padding: 24px 20px;
+  }
+
+  .post-form-heading h2 {
+    font-size: 24px;
+  }
+
+  .post-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
