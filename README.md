@@ -1,80 +1,99 @@
-# first run ths following command
+# React Redux CRUD
 
-npm i
+A simple blog-style CRUD application for creating, viewing, editing, and deleting posts. The frontend is built with React and Redux Toolkit, and uses a local JSON Server as its REST API.
 
-to install all libraries
+## Features
 
-# json server
+- View the list of posts on the home page.
+- Open a post's details by selecting its title.
+- Create posts with Formik form state and required-field validation.
+- Edit existing posts with Formik and return to the home page after saving.
+- Delete posts after confirming the action.
+- Show loading and error states while communicating with the API.
+- Use React Router for page navigation and route parameters.
 
-for testing please use json server, and create endf point with name posts, and fields will be (id, title, description, user_id)
+## Tech Stack
 
-# Getting Started with Create React App
+- React 18
+- Redux Toolkit and React Redux
+- React Router
+- Formik
+- Bootstrap and React Bootstrap
+- JSON Server
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Structure
 
-## Available Scripts
+```text
+React-Redux-Crud-Fixed/
+  src/
+    components/     Shared UI components
+    hooks/          Post detail data hook
+    Pages/          Home, add, edit, and details pages
+    state/          Redux store, post thunks, and auth state
 
-In the project directory, you can run:
+../Json-Server/
+  React-Redux-Crud-Fixed-Server/
+    db.json         Local posts database
+```
 
-### `npm start`
+## Run Locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+You need Node.js and npm installed. Start the API and frontend in separate terminals.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. Start the JSON Server
 
-### `npm test`
+From the project directory:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+cd ../Json-Server/React-Redux-Crud-Fixed-Server
+npm install
+npm start
+```
 
-### `npm run build`
+The API runs at `http://localhost:8000`. The app uses the `http://localhost:8000/posts` endpoint.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Start the React app
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+In another terminal, from the project directory:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run eject`
+Open `http://localhost:3000` in your browser.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Routes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Route | Description |
+| --- | --- |
+| `/` | List all posts |
+| `/post/add` | Create a post |
+| `/post/:id` | View a post's details |
+| `/post/:id/edit` | Edit a post |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Post Data
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Posts are stored in the JSON Server `posts` collection. Each post has an `id`, `title`, and `body`:
 
-## Learn More
+```json
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "Welcome to the blog",
+      "body": "This is a sample post."
+    }
+  ]
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Available Frontend Scripts
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `npm start` — start the development server.
+- `npm test` — run tests in watch mode.
+- `npm run build` — create an optimized production build.
 
-### Code Splitting
+## Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The login navigation item is currently a placeholder. The project includes Redux auth state and a route guard, but does not yet implement a complete login flow.
