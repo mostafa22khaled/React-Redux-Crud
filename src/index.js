@@ -13,6 +13,12 @@ import ErrorPage from "./Pages/ErrorPage";
 import { Provider } from "react-redux";
 import store from "./state";
 
+
+const postParamHandler =({ params }) => {
+          if (isNaN(params.id)) {
+            throw new Response("Not Found", { status: 404 });
+          }
+        }
 const router = createBrowserRouter([
   {
     path: "/",
@@ -22,15 +28,11 @@ const router = createBrowserRouter([
       { index: true, element: <Index /> },
       { path: "post", element: <Index /> },
       { path: "post/add", element: <AddPost /> },
-      { path: "post/:id/edit", element: <EditPost /> },
+      { path: "post/:id/edit", element: <EditPost /> ,loader: postParamHandler},
       {
         path: "post/:id",
         element: <Details />,
-        loader: ({ params }) => {
-          if (isNaN(params.id)) {
-            throw new Response("Not Found", { status: 404 });
-          }
-        },
+        loader: postParamHandler,
       },
     ],
   },
