@@ -172,15 +172,12 @@ const postSlice = createSlice({
 
     //update post
     [updatePost.pending]: (state) => {
-      state.loading = true;
       state.error = null;
     },
     [updatePost.fulfilled]: (state, action) => {
-      state.loading = false;
       state.records = state.records.map((post) => (post.id === action.payload.id ? action.payload : post));
     },
     [updatePost.rejected]: (state, action) => {
-      state.loading = false;
       state.error = action.payload;
     },
 
